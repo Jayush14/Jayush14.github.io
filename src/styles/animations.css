@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+/* ========================================
+   Additional Animation Keyframes
+   ======================================== */
+
+/* Text reveal line by line */
+@keyframes text-reveal-line {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes text-reveal-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Number count up */
+@keyframes count-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Border/line draw */
+@keyframes line-draw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes border-draw {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Card hover lift */
+@keyframes card-lift {
+  from {
+    transform: translateY(0);
+    box-shadow: var(--shadow-card);
+  }
+  to {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Image zoom */
+@keyframes image-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* Glow pulse */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px -5px rgba(183, 243, 107, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px -10px rgba(183, 243, 107, 0.4);
+  }
+}
+
+/* Typing cursor */
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Progress bar */
+@keyframes progress-fill {
+  from { width: 0%; }
+  to { width: var(--progress-width, 100%); }
+}
+
+/* ========================================
+   Animation Classes
+   ======================================== */
+
+/* Text reveal - applied to each line */
+.reveal-line {
+  overflow: hidden;
+}
+
+.reveal-line > * {
+  display: block;
+  animation: text-reveal-line 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  opacity: 0;
+}
+
+/* Stagger delays for text lines */
+.reveal-line:nth-child(1) > * { animation-delay: 100ms; }
+.reveal-line:nth-child(2) > * { animation-delay: 200ms; }
+.reveal-line:nth-child(3) > * { animation-delay: 300ms; }
+.reveal-line:nth-child(4) > * { animation-delay: 400ms; }
+.reveal-line:nth-child(5) > * { animation-delay: 500ms; }
+.reveal-line:nth-child(6) > * { animation-delay: 600ms; }
+
+/* Word-by-word reveal */
+.reveal-word {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.reveal-word > * {
+  display: inline-block;
+  animation: text-reveal-word 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  opacity: 0;
+}
+
+/* Count up numbers */
+.animate-count-up {
+  animation: count-up 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  opacity: 0;
+}
+
+/* Line drawing for timeline */
+.animate-line-draw {
+  animation: line-draw 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+
+.animate-border-draw::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: var(--color-accent-lime);
+  animation: border-draw 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  transform-origin: left;
+}
+
+/* Card hover effects */
+.card-interactive {
+  transition: transform var(--transition-standard), box-shadow var(--transition-standard);
+}
+
+.card-interactive:hover {
+  animation: card-lift 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Image zoom on hover */
+.image-zoom {
+  overflow: hidden;
+}
+
+.image-zoom img {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.image-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* Glow pulse for active elements */
+.glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Typing cursor */
+.typing-cursor::after {
+  content: '|';
+  animation: cursor-blink 1s step-end infinite;
+  margin-left: 2px;
+  color: var(--color-accent-lime);
+}
+
+/* Section entrance */
+.section-entrance {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.section-entrance.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.stagger-children.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-children > *:nth-child(1) { transition-delay: 50ms; }
+.stagger-children > *:nth-child(2) { transition-delay: 100ms; }
+.stagger-children > *:nth-child(3) { transition-delay: 150ms; }
+.stagger-children > *:nth-child(4) { transition-delay: 200ms; }
+.stagger-children > *:nth-child(5) { transition-delay: 250ms; }
+.stagger-children > *:nth-child(6) { transition-delay: 300ms; }
+.stagger-children > *:nth-child(7) { transition-delay: 350ms; }
+.stagger-children > *:nth-child(8) { transition-delay: 400ms; }
+
+/* ========================================
+   Scroll Progress Bar
+   ======================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent-lime), var(--color-accent-muted));
+  z-index: var(--z-sticky);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s linear;
+}
+
+/* ========================================
+   Page Transitions
+   ======================================== */
+.page-transition {
+  animation: fade-in 0.3s ease-out;
+}
+
+.page-exit {
+  animation: fade-in 0.2s ease-in reverse;
+}
+
+/* ========================================
+   Reduced Motion Overrides
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-line > *,
+  .reveal-word > *,
+  .animate-count-up,
+  .animate-line-draw,
+  .animate-border-draw::after,
+  .card-interactive:hover,
+  .image-zoom:hover img,
+  .glow-pulse,
+  .typing-cursor::after,
+  .section-entrance,
+  .stagger-children > *,
+  .scroll-progress {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .section-entrance,
+  .stagger-children > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
