@@ -65,12 +65,11 @@ Key engineering components:
 
 Passo is an ongoing project focused on combining software engineering, automation, and AI to solve a real-world career development problem.`,
 
-    thumbnail: "src/assets/images/projects/passo-1.png",
+    thumbnail: "/images/projects/passo-1.png",
 
     images: [
-      "src/assets/images/projects/passo-1.png",
-      "src/assets/images/projects/passo-2.png",
-      "src/assets/images/projects/passo-3.png"
+      "/images/projects/passo-1.png",
+      "/images/projects/passo-2.png"
     ],
 
     techStack: [
@@ -132,13 +131,13 @@ Beyond engineering, I have also worked on the business side of Little Ramp, incl
 
 Little Ramp represents my experience building and operating an end-to-end e-commerce product while combining software engineering with entrepreneurship.`,
 
-    thumbnail: "src/assets/images/projects/little-ramp-2.png",
+    thumbnail: "/images/projects/little-ramp-2.png",
 
     images: [
-      "src/assets/images/projects/little-ramp-1.png",
-      "src/assets/images/projects/little-ramp-2.png",
-      "src/assets/images/projects/little-ramp-3.png",
-      "src/assets/images/projects/little-ramp-4.png"
+      "/images/projects/little-ramp-1.png",
+      "/images/projects/little-ramp-2.png",
+      "/images/projects/little-ramp-3.png",
+      "/images/projects/little-ramp-4.png"
     ],
 
     techStack: [
