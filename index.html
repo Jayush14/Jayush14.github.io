@@ -1,15 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- SPA redirect for GitHub Pages (must be first) -->
-    <script>
-      (function() {
-        var path = window.location.hash.slice(2);
-        if (path.length) {
-          window.location.replace('/' + path);
-        }
-      })();
-    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -52,5 +43,14 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- SPA redirect for GitHub Pages -->
+    <script>
+      (function() {
+        var path = window.location.hash.slice(2);
+        if (path.length) {
+          window.location.replace('/' + path);
+        }
+      })();
+    </script>
   </body>
 </html>
