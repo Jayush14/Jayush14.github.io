@@ -1,7 +1,7 @@
-import { ArrowDown, Code, Database, Server, Globe } from 'lucide-react';
+import { ArrowRight, Code, Database, Download, Globe, Server } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { clsx } from 'clsx';
 import { profile } from '../data/profile';
-import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
 import { Reveal } from '../components/common/Reveal';
 import { CursorGlow } from '../components/effects/CursorGlow';
@@ -94,21 +94,33 @@ export function Hero() {
           {/* CTA Buttons */}
           <Reveal delay={1200} direction="up">
             <div className="mt-12 flex flex-wrap items-center gap-4">
-              <Button
-                size="lg"
-                icon="arrow"
+              <button
+                className={clsx(
+                  'inline-flex items-center gap-2 px-8 py-4 text-base font-body font-medium',
+                  'bg-[var(--color-accent-lime)] text-[var(--color-background)] border border-[var(--color-accent-lime)]',
+                  'rounded-[var(--radius-button-lg)] hover:bg-[#a0d958] hover:border-[#a0d958]',
+                  'hover:shadow-[var(--shadow-glow)] transition-all duration-[var(--transition-standard)]',
+                  'focus-visible:outline-[2px] focus-visible:outline-[var(--color-accent-lime)] focus-visible:outline-offset-2'
+                )}
                 onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Explore my work
-              </Button>
-              <Button
-                variant="secondary"
-                size="lg"
-                icon="download"
-                onClick={() => window.open(profile.resumeUrl, '_blank')}
+                <ArrowRight className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+              </button>
+              <a
+                href={profile.resumeUrl}
+                download="Ayush_Jain_Resume.pdf"
+                className={clsx(
+                  'inline-flex items-center gap-2 px-8 py-4 text-base font-body font-medium',
+                  'bg-transparent text-[var(--color-text-primary)] border border-[var(--color-border)]',
+                  'rounded-[var(--radius-button-lg)] hover:bg-[var(--color-surface-elevated)]',
+                  'hover:border-[var(--color-text-secondary)] transition-all duration-[var(--transition-standard)]',
+                  'focus-visible:outline-[2px] focus-visible:outline-[var(--color-accent-lime)] focus-visible:outline-offset-2'
+                )}
               >
+                <Download className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                 Get my resume
-              </Button>
+              </a>
             </div>
           </Reveal>
 
@@ -128,7 +140,7 @@ export function Hero() {
                 transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
                 aria-hidden="true"
               >
-                <ArrowDown className="w-3 h-3 text-[var(--color-accent-lime)]" />
+                <ArrowRight className="w-3 h-3 text-[var(--color-accent-lime)]" />
               </motion.div>
             </div>
           </Reveal>

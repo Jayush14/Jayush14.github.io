@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { clsx } from 'clsx';
-import { Menu, X } from 'lucide-react';
-import { Button } from '../common/Button';
+import { Download, Menu, X } from 'lucide-react';
 import { profile } from '../../data/profile';
 
 interface NavItem {
@@ -135,14 +134,20 @@ export function Navbar() {
             </div>
 
             {/* Resume Button */}
-            <Button
-              variant="ghost"
-              size="sm"
-              icon="download"
-              onClick={() => window.open(profile.resumeUrl, '_blank')}
+            <a
+              href={profile.resumeUrl}
+              download="Ayush_Jain_Resume.pdf"
+              className={clsx(
+                'inline-flex items-center gap-2 px-4 py-2.5 text-xs font-body font-medium',
+                'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]',
+                'border border-[var(--color-border)] rounded-[var(--radius-button)]',
+                'transition-all duration-[var(--transition-standard)]',
+                'hover:bg-[var(--color-surface-elevated)] focus-visible:outline-[2px] focus-visible:outline-[var(--color-accent-lime)] focus-visible:outline-offset-2'
+              )}
             >
+              <Download className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
               Resume
-            </Button>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -188,15 +193,21 @@ export function Navbar() {
             ))}
 
             <div className="pt-4 border-t border-[var(--color-border)]">
-              <Button
-                variant="primary"
-                size="lg"
-                fullWidth
-                icon="download"
-                onClick={() => window.open(profile.resumeUrl, '_blank')}
+              <a
+                href={profile.resumeUrl}
+                download="Ayush_Jain_Resume.pdf"
+                className={clsx(
+                  'inline-flex items-center justify-center gap-2 px-6 py-4 text-base font-body font-medium',
+                  'bg-[var(--color-accent-lime)] text-[var(--color-background)] border border-[var(--color-accent-lime)]',
+                  'rounded-[var(--radius-button-lg)] hover:bg-[#a0d958] hover:border-[#a0d958]',
+                  'hover:shadow-[var(--shadow-glow)] transition-all duration-[var(--transition-standard)]',
+                  'focus-visible:outline-[2px] focus-visible:outline-[var(--color-accent-lime)] focus-visible:outline-offset-2',
+                  'w-full'
+                )}
               >
+                <Download className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                 Download Resume
-              </Button>
+              </a>
             </div>
           </div>
         </div>
