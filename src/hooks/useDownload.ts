@@ -42,7 +42,9 @@ export function useDownload() {
   }, []);
 
   const openFile = useCallback((url: string) => {
-    window.open(url, '_blank');
+    // Use absolute URL to prevent React Router interception
+    const absoluteUrl = new URL(url, window.location.origin).href;
+    window.open(absoluteUrl, '_blank', 'noopener,noreferrer');
   }, []);
 
   return { downloadFile, openFile };
