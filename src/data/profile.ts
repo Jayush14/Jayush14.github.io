@@ -40,7 +40,7 @@ export const profile: Profile = {
     linkedin: "https://linkedin.com/in/jayush14",
     email: "jain.ayush2738@gmail.com", // TODO: Replace with actual email
   },
-  resumeUrl: "/resume/ayush_jain_resume.pdf",
+  resumeUrl: "/resume/Ayush_jain_resume.pdf",
   about: {
     engineering: "Backend, APIs and system design.",
     building: "Side projects and independent products.",
