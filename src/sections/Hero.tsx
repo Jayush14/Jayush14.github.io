@@ -1,4 +1,4 @@
-import { ArrowRight, Code, Database, Download, Globe, Server } from 'lucide-react';
+import { ArrowRight, Code, Database, Download, FileText, Globe, Server } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { clsx } from 'clsx';
 import { profile } from '../data/profile';
@@ -6,6 +6,7 @@ import { Badge } from '../components/common/Badge';
 import { Reveal } from '../components/common/Reveal';
 import { CursorGlow } from '../components/effects/CursorGlow';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useDownload } from '../hooks/useDownload';
 
 const skills = [
   { name: 'Go', icon: Server, color: '#00ADD8' },
@@ -21,6 +22,7 @@ const statusItems = [
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
+  const { downloadFile, openFile } = useDownload();
 
   const headlineLines = [
     'Hey, I\'m Ayush Jain.',
@@ -107,20 +109,37 @@ export function Hero() {
                 Explore my work
                 <ArrowRight className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
               </button>
-              <a
-                href={profile.resumeUrl}
-                download="Ayush_Jain_Resume.pdf"
-                className={clsx(
-                  'inline-flex items-center gap-2 px-8 py-4 text-base font-body font-medium',
-                  'bg-transparent text-[var(--color-text-primary)] border border-[var(--color-border)]',
-                  'rounded-[var(--radius-button-lg)] hover:bg-[var(--color-surface-elevated)]',
-                  'hover:border-[var(--color-text-secondary)] transition-all duration-[var(--transition-standard)]',
-                  'focus-visible:outline-[2px] focus-visible:outline-[var(--color-accent-lime)] focus-visible:outline-offset-2'
-                )}
-              >
-                <Download className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-                Get my resume
-              </a>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => downloadFile(profile.resumeUrl, 'Ayush_Jain_Resume.pdf')}
+                  className={clsx(
+                    'inline-flex items-center gap-2 px-8 py-4 text-base font-body font-medium',
+                    'bg-transparent text-[var(--color-text-primary)] border border-[var(--color-border)]',
+                    'rounded-[var(--radius-button-lg)] hover:bg-[var(--color-surface-elevated)]',
+                    'hover:border-[var(--color-text-secondary)] transition-all duration-[var(--transition-standard)]',
+                    'focus-visible:outline-[2px] focus-visible:outline-[var(--color-accent-lime)] focus-visible:outline-offset-2'
+                  )}
+                  aria-label="Download Resume"
+                >
+                  <Download className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                  Download
+                </button>
+                <button
+                  onClick={() => openFile(profile.resumeUrl)}
+                  className={clsx(
+                    'inline-flex items-center gap-2 px-8 py-4 text-base font-body font-medium',
+                    'bg-transparent text-[var(--color-text-secondary)] border border-[var(--color-border)]',
+                    'rounded-[var(--radius-button-lg)] hover:bg-[var(--color-surface-elevated)]',
+                    'hover:border-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]',
+                    'transition-all duration-[var(--transition-standard)]',
+                    'focus-visible:outline-[2px] focus-visible:outline-[var(--color-accent-lime)] focus-visible:outline-offset-2'
+                  )}
+                  aria-label="Preview Resume"
+                >
+                  <FileText className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                  Preview
+                </button>
+              </div>
             </div>
           </Reveal>
 

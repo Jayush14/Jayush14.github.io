@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { clsx } from 'clsx';
-import { Download, Menu, X } from 'lucide-react';
+import { Download, Menu, X, FileText } from 'lucide-react';
 import { profile } from '../../data/profile';
+import { useDownload } from '../../hooks/useDownload';
 
 interface NavItem {
   label: string;
@@ -17,6 +18,7 @@ const navItems: NavItem[] = [
 ];
 
 export function Navbar() {
+  const { downloadFile, openFile } = useDownload();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -133,21 +135,37 @@ export function Navbar() {
               ))}
             </div>
 
-            {/* Resume Button */}
-            <a
-              href={profile.resumeUrl}
-              download="Ayush_Jain_Resume.pdf"
-              className={clsx(
-                'inline-flex items-center gap-2 px-4 py-2.5 text-xs font-body font-medium',
-                'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]',
-                'border border-[var(--color-border)] rounded-[var(--radius-button)]',
-                'transition-all duration-[var(--transition-standard)]',
-                'hover:bg-[var(--color-surface-elevated)] focus-visible:outline-[2px] focus-visible:outline-[var(--color-accent-lime)] focus-visible:outline-offset-2'
-              )}
-            >
-              <Download className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-              Resume
-            </a>
+            {/* Resume Buttons */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => downloadFile(profile.resumeUrl, 'Ayush_Jain_Resume.pdf')}
+                className={clsx(
+                  'inline-flex items-center gap-2 px-4 py-2.5 text-xs font-body font-medium',
+                  'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]',
+                  'border border-[var(--color-border)] rounded-[var(--radius-button)]',
+                  'transition-all duration-[var(--transition-standard)]',
+                  'hover:bg-[var(--color-surface-elevated)] focus-visible:outline-[2px] focus-visible:outline-[var(--color-accent-lime)] focus-visible:outline-offset-2'
+                )}
+                aria-label="Download Resume"
+              >
+                <Download className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                Resume
+              </button>
+              <button
+                onClick={() => openFile(profile.resumeUrl)}
+                className={clsx(
+                  'inline-flex items-center gap-2 px-4 py-2.5 text-xs font-body font-medium',
+                  'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]',
+                  'border border-[var(--color-border)] rounded-[var(--radius-button)]',
+                  'transition-all duration-[var(--transition-standard)]',
+                  'hover:bg-[var(--color-surface-elevated)] focus-visible:outline-[2px] focus-visible:outline-[var(--color-accent-lime)] focus-visible:outline-offset-2'
+                )}
+                aria-label="Preview Resume"
+              >
+                <FileText className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                Preview
+              </button>
+            </div>
           </div>
 
           {/* Mobile Menu Button */}
@@ -192,10 +210,9 @@ export function Navbar() {
               </Link>
             ))}
 
-            <div className="pt-4 border-t border-[var(--color-border)]">
-              <a
-                href={profile.resumeUrl}
-                download="Ayush_Jain_Resume.pdf"
+            <div className="pt-4 border-t border-[var(--color-border)] space-y-2">
+              <button
+                onClick={() => downloadFile(profile.resumeUrl, 'Ayush_Jain_Resume.pdf')}
                 className={clsx(
                   'inline-flex items-center justify-center gap-2 px-6 py-4 text-base font-body font-medium',
                   'bg-[var(--color-accent-lime)] text-[var(--color-background)] border border-[var(--color-accent-lime)]',
@@ -204,10 +221,26 @@ export function Navbar() {
                   'focus-visible:outline-[2px] focus-visible:outline-[var(--color-accent-lime)] focus-visible:outline-offset-2',
                   'w-full'
                 )}
+                aria-label="Download Resume"
               >
                 <Download className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                 Download Resume
-              </a>
+              </button>
+              <button
+                onClick={() => openFile(profile.resumeUrl)}
+                className={clsx(
+                  'inline-flex items-center justify-center gap-2 px-6 py-4 text-base font-body font-medium',
+                  'bg-transparent text-[var(--color-text-primary)] border border-[var(--color-border)]',
+                  'rounded-[var(--radius-button-lg)] hover:bg-[var(--color-surface-elevated)]',
+                  'hover:border-[var(--color-text-secondary)] transition-all duration-[var(--transition-standard)]',
+                  'focus-visible:outline-[2px] focus-visible:outline-[var(--color-accent-lime)] focus-visible:outline-offset-2',
+                  'w-full'
+                )}
+                aria-label="Preview Resume"
+              >
+                <FileText className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                Preview Resume
+              </button>
             </div>
           </div>
         </div>
